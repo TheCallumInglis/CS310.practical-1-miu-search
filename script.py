@@ -1,5 +1,16 @@
 # -*- coding: utf-8 -*-
 
+# Part 1
+# nextStates("MI")     → ["MIU","MII"]
+# nextStates("MIU")    → ["MIUIU"]
+# nextStates("MUI")    → ["MUIU","MUIUI"]
+# nextStates("MIIII")  → ["MIIIIU","MIIIIIIII","MUI","MIU"]
+# nextStates("MUUII")  → ["MUUIIU","MUUIIUUII","MII"]
+# nextStates("MUUUI")  → ["MUUUIU","MUUUIUUUI","MUI"]
+
+# Part 2
+# extendPath(["MI","MII"]) → [["MI","MII","MIIU"], ["MI","MII","MIIII"]]
+
 def addNextState(states, state):
     if state not in states:
         states.append(state)
@@ -32,3 +43,24 @@ def nextStates(s):
             addNextState(states, s[:c] + "" + s[c+2:])
 
     return states
+
+# Given a path, [start, ..., end], return all 
+# possible paths reachable in a single step
+def extendPath(p):
+    states= []
+    
+    if len(p) == 0:
+        return states
+    
+    nStates = nextStates(p[len(p) - 1])
+   
+    for nState in nStates:
+        cpy = p[:]
+        cpy.append(nState)
+        states.append(cpy)
+        
+    return states
+        
+         
+    
+    
