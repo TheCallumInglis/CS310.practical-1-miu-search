@@ -7,6 +7,12 @@ def addNextState(states, state):
 def nextStates(s):
     states = []
     
+    if not type(s) == str:
+        return states
+    
+    if len(s) <= 1:
+        return states
+    
     # Rule 1: End in I, Add U on end
     if (s[len(s) - 1]) == "I":
         addNextState(states, s + "U")
