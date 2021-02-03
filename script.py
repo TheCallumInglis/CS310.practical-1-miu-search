@@ -27,7 +27,8 @@ def nextStates(s):
             addNextState(states, s[:c] + "U" + s[c+3:])
         
     # Rule 4: UU can be removed
-    if "UU" in s:
-        addNextState(states, s.replace("UU", ""))
+    for c in range(0, len(s) - 1):
+        if "UU" == s[c:c+2]:
+            addNextState(states, s[:c] + "" + s[c+2:])
 
     return states
