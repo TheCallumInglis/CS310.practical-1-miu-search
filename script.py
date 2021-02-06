@@ -11,6 +11,10 @@
 # Part 2
 # extendPath(["MI","MII"]) → [["MI","MII","MIIU"], ["MI","MII","MIIII"]]
 
+# Part 3
+# breadthFirstSearch("MIUUIIIIII")
+# dfs_iter("MIUIIIIUIUIIIIU") vs bfs("MIUIIIIUIUIIIIU") | dfs_iter wins
+
 def addNextState(states, state):
     if state not in states:
         states.append(state)
@@ -60,7 +64,71 @@ def extendPath(p):
         states.append(cpy)
         
     return states
-        
-         
+
+def breadthFirstSearch(goalString):
+    extendPathCalled = 0
+    maxAgenda = 0
+    LIMIT = 100000
     
+    agenda = [["MI"]]
+    
+    while len(agenda) > 0:
+        currentPath = agenda.pop(0)
+        
+        if (extendPathCalled > LIMIT):
+            return []
+
+        if (goalString == currentPath[len(currentPath) - 1]):
+            print ("Path Length  \t\t%i \n"
+                   "Current Path \t\t%s \n"
+                   "Extend Path Called\t%i \n"
+                   "Max Agenda Length\t%i" %
+                   (len(currentPath), currentPath, extendPathCalled, maxAgenda))
+            return currentPath
+        
+        agenda += extendPath(currentPath)
+        extendPathCalled += 1
+        maxAgenda = max(len(agenda), maxAgenda)
+    
+def depthlimited_dfs(goalString, limit):
+    extendPathCalled = 0
+    maxAgenda = 0
+    
+    agenda = [["MI"]]
+    
+    while len(agenda) > 0:
+        currentPath = agenda.pop(0)
+        
+        if (goalString == currentPath[len(currentPath) - 1]):
+            return {"Path Length" : len(currentPath),
+                    "extendPathCalled" : extendPathCalled,
+                    "maxAgenda" : maxAgenda,
+                    "currentPath" : currentPath}
+        
+        if (len(currentPath) < limit):
+            agenda = extendPath(currentPath) + agenda
+            extendPathCalled += 1
+            maxAgenda = max(len(agenda), maxAgenda)
+            
+    return {"Path Length" : 0,
+            "extendPathCalled" : extendPathCalled,
+            "maxAgenda" : maxAgenda,
+            "currentPath" : []}
+
+def dfs_iter(goalString):
+    limit = 2
+    extendPathCalled = 0
+
+    result = {"currentPath" : []}
+    
+    while (result["currentPath"] == []):
+        result = depthlimited_dfs(goalString, limit)
+        limit += 1
+        extendPathCalled += result["extendPathCalled"]
+        
+    print ("Path Length  \t\t%i \n"
+            "Current Path \t\t%s \n"
+            "Extend Path Called\t%i \n"
+            "Max Agenda Length\t%i" %
+            (len(result["currentPath"]), result["currentPath"], extendPathCalled, result["maxAgenda"]))
     
